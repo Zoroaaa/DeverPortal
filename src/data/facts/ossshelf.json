@@ -3,7 +3,7 @@
   "slug": "ossshelf",
   "owner": "Zoroaaa",
   "repo": "OSSshelf",
-  "fetchedAt": "2026-11-26T10:23:03.355Z",
+  "fetchedAt": "2026-11-29T09:47:03.137Z",
   "etag": null,
   "readmeEtag": "\"42397cb02bb1821441ed5b24ff3cf5449e25147a\"",
   "stale": false,
@@ -374,7 +374,6 @@
     0,
     0,
     0,
-    0,
     3,
     3,
     7,
@@ -411,7 +410,8 @@
     7,
     20,
     2,
-    36
+    36,
+    0
   ],
   "evidence": {
     ".github/workflows/deploy-api.yml": true,
@@ -437,7 +437,7 @@
     "pnpm-workspace.yaml": true
   },
   "releases": {
-    "fetchedAt": "2026-11-26T10:23:03.355Z",
+    "fetchedAt": "2026-11-29T09:47:03.137Z",
     "etag": null,
     "stale": false,
     "error": null,

@@ -3,7 +3,7 @@
   "slug": "personal-blog",
   "owner": "Zoroaaa",
   "repo": "personal-blog",
-  "fetchedAt": "2026-11-28T09:44:30.640Z",
+  "fetchedAt": "2026-11-29T09:47:03.137Z",
   "etag": null,
   "readmeEtag": "\"a0f53d36a7f0394cb3185852391457d0ad4011e8\"",
   "stale": false,
@@ -199,7 +199,6 @@
     0,
     0,
     0,
-    0,
     7,
     10,
     7,
@@ -242,7 +241,8 @@
     1,
     4,
     2,
-    14
+    14,
+    0
   ],
   "evidence": {
     ".github/workflows/deploy.yml": true,
@@ -257,7 +257,7 @@
     "scripts/migrate.sh": true
   },
   "releases": {
-    "fetchedAt": "2026-11-28T09:44:30.640Z",
+    "fetchedAt": "2026-11-29T09:47:03.137Z",
     "etag": null,
     "stale": false,
     "error": null,

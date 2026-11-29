@@ -3,7 +3,7 @@
   "slug": "it-toolbox",
   "owner": "Zoroaaa",
   "repo": "it-toolbox",
-  "fetchedAt": "2026-11-26T10:23:03.355Z",
+  "fetchedAt": "2026-11-29T09:47:03.137Z",
   "etag": null,
   "readmeEtag": "\"43a680bffed90d3f13d49dd182d537e0197a7e2a\"",
   "stale": false,
@@ -417,7 +417,6 @@
     0,
     0,
     0,
-    0,
     2,
     36,
     1,
@@ -454,6 +453,7 @@
     19,
     1,
     0,
+    0,
     0
   ],
   "evidence": {
@@ -470,7 +470,7 @@
     "wrangler.toml": true
   },
   "releases": {
-    "fetchedAt": "2026-11-26T10:23:03.355Z",
+    "fetchedAt": "2026-11-29T09:47:03.137Z",
     "etag": null,
     "stale": false,
     "error": null,
