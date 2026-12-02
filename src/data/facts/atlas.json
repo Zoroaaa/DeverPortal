@@ -3,9 +3,9 @@
   "slug": "atlas",
   "owner": "Zoroaaa",
   "repo": "Atlas",
-  "fetchedAt": "2026-11-30T10:58:20.757Z",
+  "fetchedAt": "2026-12-02T00:36:05.889Z",
   "etag": null,
-  "readmeEtag": "\"6010c05eed95c1b4d3e2ee04e4399ed6bad2fd58\"",
+  "readmeEtag": "\"a6f5b613d1c039831843684d1a1cbc08d0bbe603\"",
   "stale": false,
   "error": null,
   "missing": false,
@@ -15,14 +15,14 @@
     "url": "https://github.com/Zoroaaa/Atlas",
     "description": "Atlas 将多个资源站点的结果按 JAV、动漫、影视、漫画、小说五类整理。登录后，搜索历史、收藏、关注与通知都保存在同一个账号里。",
     "homepage": "https://atlas.wort.uk/",
-    "stars": 145,
+    "stars": 146,
     "forks": 29,
     "openIssues": 0,
     "openPRs": 0,
     "language": "TypeScript",
     "license": "MIT",
     "createdAt": "2025-08-11",
-    "pushedAt": "2026-11-30",
+    "pushedAt": "2026-12-01",
     "archived": false,
     "fork": false,
     "topics": [
@@ -38,15 +38,15 @@
     ],
     "defaultBranch": "main",
     "readmeExcerpt": "Atlas An open-source search engine that aggregates content across categories — JAV, anime, movies, comics, and novels, all in one place. This repository contains both English and Chinese documentation. English — this file is the English README. 中文（简体） — 查看中文 README Table of Conte…",
-    "commitCount": 137,
+    "commitCount": 152,
     "languages": [
       {
         "name": "TypeScript",
-        "bytes": 3860955
+        "bytes": 4162414
       },
       {
         "name": "JavaScript",
-        "bytes": 89787
+        "bytes": 95238
       },
       {
         "name": "CSS",
@@ -327,7 +327,7 @@
     39,
     49,
     9,
-    1
+    16
   ],
   "evidence": {
     "README.md": true,
@@ -338,12 +338,28 @@
     "docs/deploy.md": true
   },
   "releases": {
-    "fetchedAt": "2026-11-30T10:58:20.757Z",
+    "fetchedAt": "2026-12-02T00:36:05.889Z",
     "etag": null,
     "stale": false,
     "error": null,
     "source": "releases",
     "items": [
+      {
+        "version": "1.10.0",
+        "tag": "v1.10.0",
+        "name": "Atlas v1.10.0",
+        "date": "2026-12-01",
+        "url": "https://github.com/Zoroaaa/Atlas/releases/tag/v1.10.0",
+        "prerelease": false,
+        "source": "release",
+        "body": "## [v1.10.0] - 2026-12-01\n\n本次版本覆盖 `10006f5`（v1.9.0）以来的 45 个提交。核心变化：封面链路接入 R2 并建立账本、对账与回收看板；榜单归档按周期保留历史并展示名次变化；源站归属拆分为系统树与用户树；四类搜索重做归属判定与失败语义；新增 iOS 客户端与 AltStore 源；迁移随部署自动执行；完成 2026-12 全局审计四批改造（搜索信任、CI、后端分层、i18n 拆包、Web Push、关键词订阅）。\n\n### 新增\n\n- **R2 封面缓存**：图片代理命中 R2 后 302 到 CDN，未命中回源并异步写入；新增 `cover_assets` / `data_record_covers` 账本与分钟 / 小时双通道回填，不改写 `data_records.cover`，保留懒加载与可回滚路径\n- **封面管理**：数据存储页拆为统计概览、详情补全、封面管理、数据浏览；封面页支持两条回填通道独立开关、重新入队、孤儿封面 GC、失败墓碑负缓存与流式大小限制\n- **R2 对账看板**：新增 `r2_objects` / `r2_stats_snapshot`，以 R2 扫描快照作为独立真相源，并列展示三口径与四类差额；修账只在完整轮次后执行，影响面超 2% 放弃；自动回收只删未解析 key，避免把可复用封面删成回源\n- **榜单归档**：周 / 月 / 年度榜按 ISO 周、自然月、刷新年划分周期，仅最新快照保留完整榜单，更早快照只保留当天掉榜影片；TOP250 永久保留历史快照；终榜名次统一重排为 1..N；新增 TOP250 名次变化展示；年度榜按每月 1–4 日跑 TOP250、5 日起跑年度榜\n- **源站归属拆分**：三张源站表引入 `owner_id`，系统树与用户私有树分离；用户可维护个人大类 / 分类 / 源，个人源参与对应大类搜索并按源版本失效缓存；系统大类下可直接新建个人分类\n- **源健康探测**：改用固定探测词 `ABP-984` 请求真实搜索页，按命中 / 挑战页 / 登录墙 / 空结果 / 结构变更分类；只保留手动按钮，批量按 20 条并限额，不产出禁用建议\n- **JAV 本地库详情增强**：本地库详情卡新增在线播放与相关推荐；新增 javguru 播放平台；热门女优榜展示头像\n- **账号与收藏**：注册发码前预检用户名占用，新增 `USERNAME_TAKEN` / `EMAIL_TAKEN`；OAuth 用户名生成逐项查重，避免撞名后 INSERT 失败；本地存档详情卡新增收藏入口，收藏 URL 规则抽到 `utils/favoriteUrl` 共用\n- **管理后台增强**：活跃排行改为搜索 / 收藏 / 关注 / 登录业务表口径，移除管理员行为计分；行为日志统一 action 注册表；数据清理支持预览、勾选目标并扩充清理表；新增「我的反馈」页、限状态删除与站内通知，管理端可删除反馈并同步清理通知\n- **客户端**：新增 iOS 未签名 IPA 构建（Capacitor + GitHub Actions）并发布 AltStore 源；Android UA 版本号改为构建时注入\n- **FTS5 本地库搜索**：新增 `data_records` FTS5 索引与本地库检索，配套减少 D1 写入、前端分包\n- **关注扩展**：关注跟踪扩展到 Bangumi 动漫与 TMDB 剧集\n- **安全登录流程**：OAuth 回调不再把 JWT 放进 URL，改为一次性 `oauth_login_codes`（SHA-256、5 分钟 TTL、消费即删）经 `POST /api/auth/oauth/exchange` 兑换；验证码只存 hash，已用 / 过期码不可复用\n- **统一错误契约**：错误响应补齐 `errorId`、`code` 与 `retryable`；搜索源错误通过 `errorKinds` 区分超时 / 限流 / 不可用，前端按「部分源失败」「全部失败」「真的无结果」分别提示\n- **CI 质量门禁**：新增 `.github/workflows/ci.yml`，push 与 PR 均执行前后端 typecheck / lint / 测试、前端构建与产物体积预算\n- **Web Push**：新增 `push_subscriptions` 表（迁移 `0011`）、`push-service` / `push-repository`、订阅与退订接口，以及 Service Worker 的 `push` / `notificationclick` 处理；未配置 VAPID 时入口自动隐藏\n- **关键词订阅**：新增 `content_subscriptions` 表（迁移 `0011`）与检查任务，按本地库 `first_seen_at` 窗口匹配作品标题、标签与番号，命中后按天合并为站内通知\n- **结果面板与弹窗**：`ResultPanelShell` 收敛工具区、错误区、列表与分页；`Modal` 补齐 `role=\"dialog\"` / `aria-modal`、初始聚焦、Tab 循环与关闭后焦点归还\n\n### 变更\n\n- **四类搜索判定层重构**：新增 `parseReleaseTitle` 与 `subject-resolver`，按段相等 / 段前缀 / 拉丁整词 / CJK 子串打分，并对年份、集数做硬否决；`matcher-shadow` 双跑记录 gained / lost / moved 且可一行回退；四类统一请求预算（动漫 12s / 影视 10s / 小说 10s / 漫画 9s），超预算不再发起新请求\n- **抓取与分类专项**：TPB 改 `cat=200` 并用响应分类二次校验；Mikan 下载 torrent 解析 infoHash；奇书网 GBK + Cookie 门；MangaDex 自定义 UA；Bangumi 切 v0 取别名；小说详情缓存 7 天、跨站合并多下载源、连续失败熔断、全源失败回查本地库；漫画补齐中文标题、繁转简与「暂无中文译本」\n- **入库粒度**：动漫 / 影视 / 漫画 / 小说从只写首条改为整页写入（5 / 5 / 10 / 10），镜像站也写为来源；动漫无磁力不再渲染死链，改为跳原站并标注；体积排序按字节换算\n- **迁移与部署**：`database/` 拆为 `migrations/`（终态结构，部署时 `wrangler d1 migrations apply` 自动执行）与 `seeds/`（仅全新环境手动执行）；27 个历史脚本合并为 `0001`–`0006` 幂等迁移，`0007` 新增发件地址配置；源站归属迁移重建四张源站表并移除 `is_system` / `created_by`；`npm run deploy` 改为先迁移再部署\n- **邮件**：Cloudflare / Resend / Mailtrap / Brevo 发件地址从代码常量改为 `system_config`（`email_from_*`），留空回退 `DEFAULT_FROM_EMAIL`；小说搜索结果展示跨站合并后的镜像下载入口\n- **导航单一数据源**：`AppShell` 的管理菜单与个人中心菜单改为从 `workspaceNav` 派生，删除重复硬编码与失效图标；补回归测试，桌面与移动端入口不再漏项\n- **移动端入口**：源站收录移入发现区并统一图标，更多抽屉移除重复入口；搜索源管理仍保留在个人中心\n- **封面与布局**：全站封面统一 `object-contain` 等比展示；TOP250、最近热播、搜索历史移动端布局调整；影视分组卡与社区帖子封面统一走代理缓存\n- **发现数量**：推荐 / 标签 / 热门女优数量翻倍并升级缓存版本\n- **帮助中心**：新增界面与导航、客户端与安装、发现页、标签浏览、本地库详情卡、在线播放平台、个人中心、数据统计、设置与外观、提交反馈等 10 节，修订 26 节，三语同步；新增 `helpContent.test.ts` 守卫\n- **i18n 按需加载**：主包只同步 `zh-CN`，`zh-TW` / `en` 通过 `import()` 动态加载并缓存；入口等待初始语言资源就绪后再挂载，避免回退语言闪烁\n- **后端分层**：路由内联 SQL 全部迁入 `repositories`；`admin.ts` 与 `admin-repository.ts` 按用户 / 社区 / 系统 / 日志 / 会话拆分；`anime-search.ts` 拆为按源模块\n- **内容订阅收敛为关键词**：`kind` 只保留 `keyword`，系列 / 制作商 / 女优等实体订阅统一走关注（`user_follows`）；匹配范围限定作品记录，避免关键词命中人名时误报\n- **关注与邮件节奏**：Worker cron 保持 `*/30`，关注检测与邮件摘要每 30 分钟一轮；关注检测每轮最多 20 个对象，按 5 个一批、批间 10 秒抓取，两者串行执行\n- **即将发售同步**：GitHub Actions 每 30 分钟一轮、每轮最多 20 个关注对象，按 5 个一批、批间 10 秒执行；单个对象最快 30 分钟刷新一次，失败指数退避\n- **榜单归档保留**：四种榜单按「周期 + 东八区抓取日」每天保留一期，同一天重跑覆盖当天；缺失的周榜 / 月榜可按作品最后出现日期回填\n- **产物体积预算**：新增 `check:bundle`，校验首屏 JS 与单 chunk 上限，超限使 CI 失败\n- **版本号升级到 ",
+        "stats": {
+          "commits": 45,
+          "filesChanged": 300,
+          "additions": null,
+          "deletions": null
+        }
+      },
       {
         "version": "1.9.0",
         "tag": "v1.9.0",
@@ -380,12 +396,7 @@
         "prerelease": false,
         "source": "release",
         "body": "本次版本覆盖 v1.6.0 以来的全部变更，核心变化：JAV 搜索接入本地库优先与 JavBus 外部源回源；新增 JAV 推荐标签与标签作品；数据存储与 JAV 详情补全形成闭环；新增 PWA 与移动端底部导航；部署收敛为单一 Worker（前端静态资源同源托管）；帮助中心与文档补齐用量限速说明。\r\n\r\n### 新增\r\n\r\n- **JAV 本地库优先**：番号搜索先查 `data_records`，命中且磁力非空时直接返回本地库数据（`detail.fromLibrary=true`），未命中再回源 JavBus；本地库结果不重复落库、不写搜索缓存，避免回源后仍命中旧快照\r\n- **JavBus 外部源回源**：详情卡新增「外部源」按钮（`GET /api/jav/detail?code=...&refresh=1`），跳过 1 小时详情缓存强制回源，同步写回本地库（记录、磁力、完成度）并覆盖详情缓存\r\n- **JAV 推荐标签**：`/api/jav/genre-recommendations` 按收藏 / 搜索画像推荐标签（收藏权重 0.7、历史权重 0.3，最多 10 个）；`/api/jav/genre-works` 按标签浏览作品（每页 12 条、最多 30 页、1 小时缓存）；JavBus 标签词典每周同步；新增 `database/21_schema_jav_genres.sql`\r\n- **JAV 详情补全任务**：后台可手动启动批量补全（默认每批 10 条、批内间隔 4 秒，由每分钟 cron 推进），支持按缺少导演 / 制作商 / 发行商 / 磁力筛选；任务状态持久化在 `detail_fetch_jobs`，支持暂停、恢复、停止；源站缺失累计 3 次后不再重试；新增 `database/26_jav_detail_meta.sql`、`29` / `30` / `31` 迁移\r\n- **数据存储管理增强**：搜索结果异步去重落库；后台按类型查看统计、明细、来源与隐藏 / 删除记录；JAV 详情补齐导演、制作商、系列等元数据\r\n- **收藏栏分享到社区**：主页收藏栏竖排操作列新增「分享到社区」（打开 / 分享 / 删除），目前仅 JAV 作品可分享\r\n- **收藏分享从本地库补全信息**：收藏表不存磁力等详情，点击分享时先读本地库（只读接口 `GET /api/jav/library/:code`，不访问外部站点）取回磁力（最多 20 条）、导演、制作商、系列等，再与收藏字段合并；本地库没有时按收藏信息分享并提示\r\n- **关注动态分享**：主页与控制台「关注动态」每条作品增加分享按钮（分享精简信息：番号、标题、封面、发售日、女优）\r\n- **PWA**：新增 `manifest.json`、Service Worker、安装横幅与版本更新提示，支持添加到主屏幕与更新确认\r\n- **移动端导航**：新增底部 Tab（首页 / 社区 / 控制台 / 我的）与「我的」聚合页\r\n- **源站收录面板**：搜索源访问改为卡片式 SourceBoard，支持全部 / 我的 / 已启用 / 可搜索范围筛选、健康检测、启停与来源详情\r\n- **JAV 在线播放**：详情页聚合 MissAV / Jable 播放入口\r\n- **定时任务锁与数据保留**：新增 `cron_locks` 租约锁，上一轮未结束时本轮跳过；每小时分批清理 `rate_limits`、30 天前 `post_views`、半年未补全且无来源的 `data_records`；新增 `database/22` / `25` 迁移\r\n- **数据库迁移**：新增 `20` 至 `31` 共 12 个迁移（社区统计修复、JAV 标签、数据保留索引、遗留权限清理、复合索引、cron 锁、详情元数据、查询性能、详情任务开关 / 间隔 / 缺失筛选）\r\n\r\n### 变更\r\n\r\n- **部署架构**：前端静态资源并入 Worker `atlas`（`[assets]` + SPA 回退 + `/api` 优先走 Worker），前后端同源，不再单独托管前端；部署迁移到 Cloudflare Workers Builds，GitHub Actions 仅保留手动应急入口\r\n- **搜索**：缓存键纳入子模式、用户与禁用源；搜索历史增强字段由 Provider 提取；本地库命中跳过缓存写入\r\n- **通知与邮件**：邮件摘要合并发送由每 15 分钟改为每 30 分钟，与关注检测共用 `*/30` 触发器；新增每分钟 cron 推进 JAV 详情补全，最终为 3 个触发器（每小时 :05、每 30 分钟、每分钟）\r\n- **关注**：女优收藏并入关注（`database/15` 迁移），热门女优改为「榜单上榜作品数 × 5 + 被关注人数 × 2」排序\r\n- **权限**：删除遗留权限表与细粒度权限（`database/23` 迁移），仅保留 admin / super_admin 判定\r\n- **全站命名**：UI、文案、导航与三语文案中的「JAV番号搜索」统一为「JAV搜索」\r\n- **按钮可读性**：全站图标按钮统一为「图标 + 文字」或补齐 `aria-label` / `title`；JAV 详情卡的收藏与「外部源」在手机、平板、桌面均显示文字\r\n- **帮助中心**：新增「用量、限速与配额」章节（搜索四档配额、社区写入、注册 IP 限制、数据上限），补充本地库优先 / 外部源回源、验证码有效期与重发间隔\r\n- **版本号**：统一升级到 `1.7.0`（根与各 workspace 包、`APP_VERSION`、前端版本常量、README 徽章与相关文档）\r\n\r\n### 修复\r\n\r\n- **社区统计**：修复用户统计字段漂移（`database/20`）\r\n- **详情任务**：修正任务开关、执行间隔与缺失字段筛选语义（`database/29` / `30` / `31`）\r\n- **限流一致性**：档位配额与页面提示保持一致，超限统一返回 429 并按需带 `Retry-After`\r\n- **数据一致性**：磁力只写 `data_record_sources`，`content_data` 不再重复存储；详情与来源去重\r\n\r\n### 优化\r\n\r\n- **D1 读放大**：新增复合索引（`database/24` / `28`），定时任务减少无效读（`database/27`），详情任务按字段筛选\r\n- **缓存**：榜单、推荐标签、详情分别设置 TTL；详情回源后覆盖缓存\r\n- **前端**：移动端底部导航、面板懒加载、PWA 更新提示、按钮文字与响应式断点统一\r\n- **文档**：README、CHANGELOG、`docs/config.md`、`docs/deploy.md` 全面校准到 v1.7.0，限流表补齐社区写操作与管理端豁免\r\n\r\n",
-        "stats": {
-          "commits": 39,
-          "filesChanged": 174,
-          "additions": null,
-          "deletions": null
-        }
+        "stats": null
       },
       {
         "version": "1.6.0",

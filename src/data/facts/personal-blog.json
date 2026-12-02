@@ -3,9 +3,9 @@
   "slug": "personal-blog",
   "owner": "Zoroaaa",
   "repo": "personal-blog",
-  "fetchedAt": "2026-11-29T09:47:03.137Z",
+  "fetchedAt": "2026-12-02T00:36:05.889Z",
   "etag": null,
-  "readmeEtag": "\"a0f53d36a7f0394cb3185852391457d0ad4011e8\"",
+  "readmeEtag": "\"d03536ce39e5a92e1de202ebe85d552977ea6b86\"",
   "stale": false,
   "error": null,
   "missing": false,
@@ -22,7 +22,7 @@
     "language": "TypeScript",
     "license": "MIT",
     "createdAt": "2026-02-02",
-    "pushedAt": "2026-11-23",
+    "pushedAt": "2026-12-01",
     "archived": false,
     "fork": false,
     "topics": [
@@ -32,20 +32,20 @@
       "resend"
     ],
     "defaultBranch": "main",
-    "readmeExcerpt": "Personal Blog 一个基于 Cloudflare 全栈技术构建的现代化个人博客系统。 --- 🔗 快速访问 | 资源类型 | 链接 | 备注 | |---------|------|------| | 📖 项目文档 | 👉 完整介绍 | 详细的项目说明和使用指南 | | 🚀 在线体验 | 👉 https://blog.wort.uk | 体验完整功能 | 效果图 --- 项目概述 这是一个功能丰富、性能卓越的个人博客系统，采用前后端分离架构，基于 Cloudflare 边缘计算平台构建。系统支持 Markdown 写作、代码高亮、评论…",
-    "commitCount": 61,
+    "readmeExcerpt": "Personal Blog 一个基于 Cloudflare 全栈技术构建的现代化个人博客系统：单个 Worker 同时托管 React SPA 与 Hono API，数据落在 D1 / KV / R2，定时任务与限流分别由 Cron 与 Durable Object 承担。 --- 🔗 快速访问 | 资源类型 | 链接 | 备注 | |---------|------|------| | 📖 项目文档 | 👉 zread | 详细的项目说明和使用指南 | | 🚀 在线体验 | 👉 https://blog.wort.uk | 体验完整功能 | …",
+    "commitCount": 74,
     "languages": [
       {
         "name": "TypeScript",
-        "bytes": 1474737
+        "bytes": 1603237
       },
       {
         "name": "CSS",
-        "bytes": 19627
+        "bytes": 19726
       },
       {
         "name": "Shell",
-        "bytes": 5977
+        "bytes": 6018
       },
       {
         "name": "JavaScript",
@@ -53,12 +53,24 @@
       },
       {
         "name": "HTML",
-        "bytes": 293
+        "bytes": 566
       }
     ],
     "techDeps": [
       {
         "name": "@cloudflare/workers-types",
+        "scope": "dev"
+      },
+      {
+        "name": "@testing-library/dom",
+        "scope": "dev"
+      },
+      {
+        "name": "@testing-library/jest-dom",
+        "scope": "dev"
+      },
+      {
+        "name": "@testing-library/react",
         "scope": "dev"
       },
       {
@@ -100,6 +112,10 @@
       {
         "name": "hono",
         "scope": "prod"
+      },
+      {
+        "name": "jsdom",
+        "scope": "dev"
       },
       {
         "name": "lowlight",
@@ -242,7 +258,7 @@
     4,
     2,
     14,
-    0
+    13
   ],
   "evidence": {
     ".github/workflows/deploy.yml": true,
@@ -257,12 +273,28 @@
     "scripts/migrate.sh": true
   },
   "releases": {
-    "fetchedAt": "2026-11-29T09:47:03.137Z",
+    "fetchedAt": "2026-12-02T00:36:05.889Z",
     "etag": null,
     "stale": false,
     "error": null,
     "source": "releases",
     "items": [
+      {
+        "version": "1.5.0",
+        "tag": "v1.5.0",
+        "name": "v1.5.0",
+        "date": "2026-12-01",
+        "url": "https://github.com/Zoroaaa/personal-blog/releases/tag/v1.5.0",
+        "prerelease": false,
+        "source": "release",
+        "body": "# v1.5.0 发布说明\n\n**版本号**: v1.5.0\n**发布日期**: 2026-12-01\n\n**变更范围**: `d02376d..0df07e2`（48 个提交，v1.4.0 之后全部改动）\n**数据库变更**: `schema-v1.4-refresh-tokens.sql`、`schema-v1.5-scheduled-publish.sql`（均为幂等增量表）\n\n本版本是一次跨度较大的综合升级：完成单 Worker 同域部署与发布链路收口，补齐鉴权/限流/数据一致性短板，重做首屏性能与移动端体验，并新增 RSS、定时发布、数据导出、双端测试等能力。\n\n---\n\n## 重点关注\n\n- **单 Worker 同域部署**：API 与 `frontend/dist` 由同一个 Worker 提供，落地一键部署按钮与唯一 CI 发布链路。\n- **安全闭环**：Durable Object 原子限流、GitHub OAuth state、验证码防爆破、Token 撤销、上传白名单、开放重定向与存储型 XSS 修复、移除默认管理员。\n- **登录会话升级**：Refresh Token 静默刷新，改密/重置/删号后撤销全部旧会话。\n- **性能大幅收敛**：路由级懒加载；AdminPage 632KB→约 130KB，HomePage 161KB→41KB；首页与文章页请求数减半。\n- **阅读体验补齐**：阅读进度、返回顶部、面包屑、搜索历史/高亮、目录折叠、图片灯箱、归档时间线、字号/行距、评论排序与折叠。\n- **内容生产闭环**：RSS/JSON Feed、定时发布、管理端 JSON 导出、阅读历史单条删除/一键清空。\n\n---\n\n## 新增\n\n### 内容与订阅\n\n- **RSS 2.0 / JSON Feed 1.1**：`GET /feed.xml`、`GET /feed.json`，最近 20 篇公开文章，受 `feature_rss` 开关控制；页脚新增「RSS 订阅」入口，开关关闭时不渲染。\n- **定时发布**：新增 `post_schedules` 表与 `/api/posts/:id/schedule` 查询/设置/取消接口；Cron 每 15 分钟扫描到期项并自动发布。仅草稿可设置，手动改状态或删除文章会清除定时记录。\n- **管理端数据导出**：`GET /api/admin/export?type=posts|comments|all` 输出 JSON 附件；`all` 含用户（不含密码哈希）与站点配置，单表超过 10000 行标记 `truncated`。\n- **阅读历史管理**：支持删除单条、一键清空，以及浏览器本机的「不再记录阅读历史」开关。\n- **首页聚合接口**：`GET /api/home` 一次返回文章列表、分类、专栏、标签、热门与分页；辅助数据局部失败时返回空数组并标记 `degraded`。\n- **文章详情聚合接口**：`GET /api/posts/:slug/detail` 一次返回正文、上下篇、推荐与评论数。\n\n### 账号与会话\n\n- **Refresh Token**：Access Token 2 小时、Refresh Token 7 天；前端 401 遇到 `TOKEN_EXPIRED` 时静默刷新并重放请求，刷新请求 single-flight。\n- **Token 撤销**：修改密码、重置密码、删除账号时撤销该用户全部 Refresh Token，并把当前 Access Token 加入 KV 黑名单。\n- **管理员引导**：移除默认管理员种子，改为 `ADMIN_EMAIL` 邮箱验证通过后注册即管理员；已存在账号不会被自动提权。\n\n### 阅读与交互\n\n- 阅读进度条、返回顶部、全站面包屑。\n- 搜索页重写：页内搜索框、localStorage 搜索历史、关键词高亮、无结果时热门兜底。\n- 首页排序（最新/最热/最多点赞）并与 URL 同步。\n- 文章目录移动端折叠 + scroll spy。\n- 分享本地化：微信二维码、微博，海外平台收进「更多」。\n- 正文图片点击放大灯箱。\n- 归档时间线（前端按月分组已有文章）。\n- 阅读字号/行距设置。\n- 评论最新/最热排序、深层回复折叠、根评论分页与「加载更多」。\n- 收藏/点赞列表分页。\n- 代码块复制按钮带「已复制/失败」态与 `execCommand` 降级；正文标签可点击进入分类/标签页。\n- 统一空态/错误态/加载态组件；移动端导航调整，首页热门默认收起。\n- 补齐 Tailwind `xs/lt` 断点，修复移动端列数失灵。\n\n### 工程能力\n\n- **双端 vitest**：后端 Node 环境 + 手写 D1/DO stub；前端 jsdom + Testing Library。\n- **主题门禁**：`check-theme.sh` 扩展「主色替身渐变」规则，接入 `npm test` 与 CI；新增主色 token 契约测试。\n- **AGENTS.md**：新增 AI coding agent 协作规范（命令、边界、硬约束、验证矩阵）。\n\n---\n\n## 安全与数据正确性\n\n### 安全\n\n- **限流改为 Durable Object 原子计数**：新增全局限流（300 次/分钟/IP）与登录、注册、验证码、评论、私信、上传、文章密码等独立阈值，替代 KV 非原子计数。\n- **GitHub OAuth**：服务端签发一次性 `state`（KV nonce），回调消费后作废，堵登录 CSRF。\n- **验证码防爆破**：单个验证码最多校验 5 次，超限作废；发送失败不再静默返回成功。\n- **路由限流补接线**：`reset-password`、`refresh`、`verify-password`、`like`、`track` 等此前只在常量里定义的阈值正式生效。\n- **存储型 XSS**：评论渲染接入 DOMPurify 白名单净化。\n- **上传白名单**：移除 `text/html`、`text/javascript`、`text/css`，防止公开 R2 域直出可执行内容；保留扩展名与文件魔数校验。\n- **开放重定向**：登录后的 `?redirect=` 统一经 `safeRedirectPath` 白名单化。\n- **日志泄露**：删除登录处理器中会把响应（含 Token）打到控制台的调试日志。\n- **邮件注入**：通知/汇总模板对用户内容做 HTML 转义，链接 href 做协议白名单。\n- **部署守卫**：`guard-deploy.sh` 阻止把根 `wrangler.toml` 的占位资源 ID 部署到生产。\n- **依赖清理**：审计修复并移除零引用的 eslint/@typescript-eslint 链，消除 minimatch 高危链。\n\n### 数据正确性\n\n- 修复 `notification_reads` 表从未创建但被 13 处 SQL 引用的问题，系统公告已读状态恢复；在 v1.3 schema 中幂等补表与索引。\n- 修复 `view_history.referrer` 列不存在导致单篇分析 500 与埋点静默失败，废弃该无消费维度。\n- `posts.view_count` 收敛为单一自增入口（详情页 `waitUntil`）；`/api/analytics/track` 只记浏览事件。\n- 公开文章出口统一 `buildPostVisibilityWhere`，补齐相邻/推荐/热榜/收藏/历史/管理列表/FTS 曾漏掉的作者软删过滤。\n- `users.post_count` / `comment_count` 废弃死列停止读取，用户文章/评论数改为子查询实时统计。\n- 评论计数触发器补审核状态流转增减，软删仅 `approved` 才减，修复删除双减。\n- 点赞与文章标签写入改用 `db.batch` 原子化。\n- 修复 `deletePost` 因附件 key 丢 `files/` 前缀而删错对象。\n- 删除未实现占位接口 `POST /api/config/:key/reset`；删除孤儿组件与 24 个零引用 service 函数。\n- 删除账号三重复端点收敛为 `DELETE /api/auth/account`。\n\n---\n\n## 性能与 SEO\n\n- **路由级代码分割**：所有页面 `lazy()`，页面代码移出首屏 bundle。\n- **依赖瘦身**：`mammoth` / `jszip` 改为动态 import（仅导入 docx 时加载）；移除 `framer-motion`（轮播改 CSS 动画）。\n  - AdminPage 632KB → 约 130KB\n  - HomePage 161KB → 41KB\n  - markdown 共享 chunk 340KB → 250KB（gzip 103KB → 77KB）\n- **高亮按需加载**：弃用静态打包 lowlight 全集的 `rehype-highlight`，自建轻量插件只注册 15 种常用语言；后续进一步改为按语言动态 import，无代码块文章不加载高亮器。\n- **请求聚合**：首页 6 → 2 个请求，文章页 4 → 2 个请求；首页辅助数据可局部降级。\n- **未读轮询合并**：私信与通知未读共用单一定时器，页面隐藏暂停，请求 single-flight。\n- **推荐查询**：移除 `ORDER BY RANDOM()`，改为热度 Top 20 后内存打散。\n- **配置缓存**：新增 `configService`，feat",
+        "stats": {
+          "commits": 48,
+          "filesChanged": 210,
+          "additions": null,
+          "deletions": null
+        }
+      },
       {
         "version": "1.4.0",
         "tag": "blog_v1.4.0",
@@ -304,12 +336,7 @@
         "prerelease": false,
         "source": "release",
         "body": null,
-        "stats": {
-          "commits": 5,
-          "filesChanged": 112,
-          "additions": null,
-          "deletions": null
-        }
+        "stats": null
       },
       {
         "version": "1.2.0",

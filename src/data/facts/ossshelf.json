@@ -3,9 +3,9 @@
   "slug": "ossshelf",
   "owner": "Zoroaaa",
   "repo": "OSSshelf",
-  "fetchedAt": "2026-11-29T09:47:03.137Z",
+  "fetchedAt": "2026-12-02T00:36:05.889Z",
   "etag": null,
-  "readmeEtag": "\"42397cb02bb1821441ed5b24ff3cf5449e25147a\"",
+  "readmeEtag": "\"e61c470f23dae0a295b8ba82483181d9511b44ca\"",
   "stale": false,
   "error": null,
   "missing": false,
@@ -22,7 +22,7 @@
     "language": "TypeScript",
     "license": "MIT",
     "createdAt": "2026-03-15",
-    "pushedAt": "2026-11-26",
+    "pushedAt": "2026-12-01",
     "archived": false,
     "fork": false,
     "topics": [
@@ -36,19 +36,19 @@
     ],
     "defaultBranch": "main",
     "readmeExcerpt": "🗄️ OSSshelf 基于 Cloudflare 的智能文件管理平台 文件管理 · AI 智能助手 · 多存储支持 · 在线预览 · 文件分享 · WebDAV · 权限管理 功能特性 • 快速开始 • 部署指南 • API文档 --- 🔗 快速访问 | 资源类型 | 链接 | 备注 | | ----------- | ------------------------------------------------ | ------------------------ | | 📖 项目文档 | 👉 完整介绍 | 详细的项目说明和使用指南 | |…",
-    "commitCount": 108,
+    "commitCount": 119,
     "languages": [
       {
         "name": "TypeScript",
-        "bytes": 4653645
+        "bytes": 5014472
       },
       {
         "name": "JavaScript",
-        "bytes": 1313496
+        "bytes": 1316008
       },
       {
         "name": "CSS",
-        "bytes": 9955
+        "bytes": 9985
       },
       {
         "name": "HTML",
@@ -89,6 +89,10 @@
         "scope": "prod"
       },
       {
+        "name": "@playwright/test",
+        "scope": "dev"
+      },
+      {
         "name": "@radix-ui/react-dialog",
         "scope": "prod"
       },
@@ -121,6 +125,10 @@
         "scope": "prod"
       },
       {
+        "name": "@tanstack/react-virtual",
+        "scope": "prod"
+      },
+      {
         "name": "@testing-library/dom",
         "scope": "dev"
       },
@@ -137,6 +145,10 @@
         "scope": "dev"
       },
       {
+        "name": "@types/qrcode",
+        "scope": "dev"
+      },
+      {
         "name": "@types/react",
         "scope": "dev"
       },
@@ -146,6 +158,10 @@
       },
       {
         "name": "@vitejs/plugin-react",
+        "scope": "dev"
+      },
+      {
+        "name": "@vitest/coverage-v8",
         "scope": "dev"
       },
       {
@@ -255,6 +271,10 @@
       {
         "name": "prettier",
         "scope": "dev"
+      },
+      {
+        "name": "qrcode",
+        "scope": "prod"
       },
       {
         "name": "react",
@@ -411,7 +431,7 @@
     20,
     2,
     36,
-    0
+    11
   ],
   "evidence": {
     ".github/workflows/deploy-api.yml": true,
@@ -437,12 +457,28 @@
     "pnpm-workspace.yaml": true
   },
   "releases": {
-    "fetchedAt": "2026-11-29T09:47:03.137Z",
+    "fetchedAt": "2026-12-02T00:36:05.889Z",
     "etag": null,
     "stale": false,
     "error": null,
     "source": "releases",
     "items": [
+      {
+        "version": "3.3.0",
+        "tag": "v3.3.0",
+        "name": "v3.3.0",
+        "date": "2026-12-01",
+        "url": "https://github.com/Zoroaaa/OSSshelf/releases/tag/v3.3.0",
+        "prerelease": false,
+        "source": "release",
+        "body": "## 认证与安全\n\n- 新增 TOTP 双因素认证：登录二次校验、10 个恢复码，设置页可自助开启/关闭\n- 统一鉴权与错误响应：JWT/API Key 中间件改抛 `AppError`，保留业务错误码\n- 密钥与依赖安全：`cross-spawn` 覆盖到 `^7.1.0`，修复 Windows 批处理命令注入告警；审计门禁保持 high/critical 零豁免\n\n## 协作与文件\n\n- 新增文件评论/批注：支持一层回复、解决状态、@ 提及通知；文件详情与单文件分享页（仅登录用户）可用\n- 文件路径数据模型统一，落地流式传输、删除补偿与存储对账\n- 标签系统修复与补全：未引用标签可用、批量操作与统计\n- 存储桶批量巡检；80%/95% 配额预警；回收站显示到期时间\n\n## AI 能力\n\n- 新增图片 OCR 与音视频转写，结果写入 `files.ocr_text` / `files.transcript_text` 并参与 FTS/向量检索\n- AI 任务与工具失败按策略重试，超限写死信；新增批量重试失败项接口与索引进度面板入口\n- FTS v2 重建与统一检索（向量 + FTS → RRF），修复中文关键词召回\n- 任务编排落库为步骤状态机，支持断线续跑；上传解析策略（IngestPolicy）与独立重试\n\n## 前端体验\n\n- 文件页拆分为工具栏/批量条/上传进度组件，列表超过 60 条启用窗口虚拟滚动\n- 手写遮罩弹窗统一迁移到 `AppDialog` / `MobileDialog`，补齐焦点陷阱、滚动锁与层级 token\n- 离线上传队列：断网自动入队，文件页可查看、单条/全部重试与删除\n- 修复系统分享入口、PWA 安装入口与标签选择器截断问题\n\n## 工程化\n\n- 新增 D1 迁移预检与幂等写法约束；本地 `pnpm db:migrate:local` 可重复执行\n- 新增 8 个 API 路由集成测试、Playwright 冒烟与离线重放 E2E、三包覆盖率配置与 `test:e2e`\n- lint 门禁改为只硬拦 error 与基线未登记的新文件问题；新增 `audit:gate`\n- 文档同步至当前实现并新增 `docs/README.md` 索引，清理已被取代的旧方案与重复报告\n\n## 升级注意事项\n\n- 迁移 **126（TOTP）、127（文件评论）、128（OCR/转写字段）** 需由 CI 在部署前应用；本地开发先执行 `pnpm db:migrate:local`\n- 未实现/有边界：管理员强制开启 2FA、分享页匿名评论、上传解析自动 OCR、OCR 页码/行号锚点\n- 依赖真实存储桶的上传/下载/分享 E2E 仍标记 fixme，部署后请人工冒烟\n",
+        "stats": {
+          "commits": 64,
+          "filesChanged": 300,
+          "additions": null,
+          "deletions": null
+        }
+      },
       {
         "version": "3.2.0",
         "tag": "v3.2.0",
@@ -484,12 +520,7 @@
         "prerelease": false,
         "source": "release",
         "body": "### Added - 团队协作能力全面升级 🏆\n\n本次版本为 **重大架构升级**，核心亮点是权限管理系统从「个人中心」模式升级为「团队协作」模式，同时整合了 v2.7.0 以来所有中间版本的优化更新。\n\n---\n\n#### 核心新功能（一）：团队空间（Team Workspace）\n\n- **新增团队实体**：创建独立的工作空间，作为团队协作的组织单元\n  - 团队 CRUD：创建、查看、更新、删除\n  - 自动角色分配：创建者成为 `owner`，可邀请成员并分配角色\n\n- **团队成员管理**：\n  - 四级角色体系：`owner`（全部管理权）→ `admin`（成员/资源/权限管理）→ `member`（访问资源）→ `guest`（仅被授权资源）\n  - 成员添加/移除/角色变更，含完整的权限校验\n  - 防止误操作：不能移除 owner、admin 不能移除 admin、用户可自行退出\n\n- **团队资源挂载**：\n  - 将个人文件/文件夹挂载到团队空间，使团队成员可基于团队权限访问\n  - 挂载/卸载操作，含文件存在性和权限校验\n  - 防重复挂载机制\n\n#### 核心新功能（二）：角色模板与快速授权\n\n- **内置三种角色模板**：\n\n  | 模板      | 权限  | 说明                       |\n  | --------- | ----- | -------------------------- |\n  | `viewer`  | read  | 可查看和下载               |\n  | `editor`  | write | 可上传、修改、删除、重命名 |\n  | `manager` | admin | 可管理权限并可再授权       |\n\n- 授权时选择角色模板替代手动设置 read/write/admin，一键完成授权\n- 权限对话框 UI 重构为三卡片选择器，直观展示各模板能力范围\n\n#### 核心新功能（三）：权限申请与审批工作流\n\n- **申请端**：成员对无权访问的文件发起访问申请\n  - 选择申请的权限级别（只读/读写/管理）\n  - 填写申请原因（可选）\n  - 指定目标团队（可选）\n- **审批端**：文件所有者或团队 admin 收到待审批列表\n  - 批准 → 自动授予权限 + 通知申请人\n  - 拒绝 → 记录拒绝原因 + 通知申请人\n  - 防重复申请（同一文件 pending 状态不重复创建）\n- **查询端**：「我的申请」+「待审批」双视图\n\n#### 核心新功能（四）：批量权限操作\n\n- 支持对多个文件一次性授权给用户/组/团队角色\n- 支持批量撤销权限\n- 返回成功/失败统计，便于排查问题\n- 前端支持多选文件时的批量操作模式\n\n#### 核心新功能（五）：权限解析器 Team 维度扩展\n\n- 解析链升级为 **8 级优先级**：\n  ```\n  owner > explicit(user) > explicit(group) > explicit(team)\n    > inherited(user) > inherited(group) > inherited(team) > no access\n  ```\n- 新增 `resolveTeamDefaultPermission()` — 基于团队成员角色的默认访问权限映射\n- 缓存机制兼容 team 维度，成员变更时自动失效相关缓存\n\n---\n\n### Added - 标签统一管理系统 🏷️\n\n**v2.7.0 ~ v3.0.0 中间版本累积更新**\n\n- **全局标签管理页面** (`/tags`)\n  - 标签列表展示（名称、使用次数、关联文件数）\n  - 标签合并：将重复或相似的标签合并为一个\n  - 标签重命名：批量修改标签名称\n  - 标签批量删除\n  - 标签搜索与筛选\n\n- **标签功能增强**\n  - AI 设置页面集成标签管理入口\n  - 文件详情面板标签展示优化\n  - 标签 API 扩展（合并/重命名/统计）\n\n### Added - 存储审计系统 📊\n\n- **存储审计功能**\n  - 存储使用量趋势分析\n  - 大文件排行 Top N\n  - 文件类型分布统计\n  - 用户配额使用情况\n  - 审计日志记录关键操作\n\n### Changed - 分页系统增强 📄\n\n- **页码分页功能**\n  - 文件列表支持页码分页（替代原有无限滚动）\n  - 分页参数标准化（page, limit）\n  - 后端 SQL 层分页，消除 D1 1000 行截断问题\n  - 前端分页组件统一\n\n### Improved - 架构与工程优化 ⚡\n\n- **API 服务层重构**\n  - `api.ts` 拆分为模块化服务（`core.ts`, `storage.ts`, `admin.ts`, `ai.ts`, `collab.ts`）\n  - API Client 统一封装，类型安全增强\n  - 错误处理和重试机制完善\n\n- **前端服务层扩展**\n  - `collab.ts` 大幅扩展（+422 行），覆盖分享、权限、群组、团队、角色模板、权限申请等全量协作 API\n  - 新增 `api-client.ts` 统一 HTTP 客户端\n  - 新增 `api-keys.ts` API 密钥管理服务\n  - `presignUpload.ts` 预签名上传优化\n\n- **AI 服务层增强**\n  - `ai.ts` 服务层重构（+609 行），AI 对话流程优化\n  - 流式输出稳定性提升（中断恢复、内容保留）\n  - AI 设置页面功能扩展（记忆管理等）\n\n- **文档更新**\n  - `architecture.md` 新增架构说明\n  - `AI_FEATURES.md` / `API_AI.md` / `api.md` 同步更新至最新\n  - 移除过时的 `osshelf-ai-enhancement-plan.md`\n\n---\n\n### Database Changes\n\n**新增迁移文件 `100_team_collaboration.sql`：**\n\n| 表名                    | 用途              | 关键字段                                       |\n| ----------------------- | ----------------- | ---------------------------------------------- |\n| `teams`                 | 团队实体          | id, owner_id, name, description, settings      |\n| `team_members`          | 团队成员          | id, team_id, user_id, role, added_by           |\n| `team_resources`        | 团队资源挂载      | id, team_id, file_id, mounted_by               |\n| `permission_requests`   | 权限申请          | id, file_id, requester_id, status, reviewed_by |\n| `role_templates`        | 角色模板          | id, name, slug, permissions, is_builtin        |\n| `file_permissions` 扩展 | 新增 team_id 字段 | 支持 subjectType='team' 的权限记录             |\n\n**内置角色模板数据：**\n\n- `rt-viewer` (查看者): [\"read\"]\n- `rt-editor` (编辑者): [\"read\", \"write\"]\n- `rt-manager` (管理者): [\"read\", \"write\", \"admin\"]\n\n---\n\n### New Files\n\n**后端（12 个新文件）：**\n\n```\napps/api/\n├── migrations/100_team_collaboration.sql          # 数据库迁移\n└── src/\n    ├── lib/teamService.ts                           # 团队管理服务（CRUD + 成员 + 资源挂载）\n    └── routes/teams.ts                              # 团队 API 路由（12 个端点）\n```\n\n**前端（11 个新文件）：**\n\n```\napps/web/src/\n├── pages/Teams.tsx                                  # 团队管理页面\n├── components/teams/                                # 团队组件（6 个文件）\n│   ├── index.ts\n│   ├── TeamList.tsx\n│   ├── TeamCreateDialog.tsx\n│   ├── TeamDetail.tsx\n│   ├── TeamMemberDialog.tsx\n│   └── TeamResourceMountDialog.tsx\n├── compon",
-        "stats": {
-          "commits": 1,
-          "filesChanged": 128,
-          "additions": null,
-          "deletions": null
-        }
+        "stats": null
       },
       {
         "version": "2.7.0",
@@ -665,17 +696,6 @@
         "prerelease": false,
         "source": "release",
         "body": "### Added\n\n- 直接创建文件功能\n- 文件直链功能\n- 分享页面预览功能\n\n### Improved\n\n- 优化移动端排版\n- 其他细节优化",
-        "stats": null
-      },
-      {
-        "version": "1.2.0",
-        "tag": "v1.2.0",
-        "name": "v1.2.0",
-        "date": "2026-11-04",
-        "url": "https://github.com/Zoroaaa/OSSshelf/releases/tag/v1.2.0",
-        "prerelease": false,
-        "source": "release",
-        "body": "### Added\n\n- 支持文件夹生成分享链接\n- 支持指定文件夹生成上传链接给无账号人员上传文件\n- 支持 Telegram 分片上传\n- 存储桶迁移功能\n\n### Improved\n\n- 其他功能细节优化调整",
         "stats": null
       }
     ]
