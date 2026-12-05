@@ -3,7 +3,7 @@
   "slug": "personal-blog",
   "owner": "Zoroaaa",
   "repo": "personal-blog",
-  "fetchedAt": "2026-12-04T02:48:48.474Z",
+  "fetchedAt": "2026-12-05T10:05:56.886Z",
   "etag": null,
   "readmeEtag": "\"d03536ce39e5a92e1de202ebe85d552977ea6b86\"",
   "stale": false,
@@ -16,13 +16,13 @@
     "description": "使用cloudflare workers+pages+kv+d1+r2、resend 搭建的轻量化个人博客网站，功能丰富，页面美观。",
     "homepage": "https://blog.wort.uk",
     "stars": 57,
-    "forks": 21,
+    "forks": 22,
     "openIssues": 0,
     "openPRs": 0,
     "language": "TypeScript",
     "license": "MIT",
     "createdAt": "2026-02-02",
-    "pushedAt": "2026-12-01",
+    "pushedAt": "2026-12-05",
     "archived": false,
     "fork": false,
     "topics": [
@@ -33,27 +33,27 @@
     ],
     "defaultBranch": "main",
     "readmeExcerpt": "Personal Blog 一个基于 Cloudflare 全栈技术构建的现代化个人博客系统：单个 Worker 同时托管 React SPA 与 Hono API，数据落在 D1 / KV / R2，定时任务与限流分别由 Cron 与 Durable Object 承担。 --- 🔗 快速访问 | 资源类型 | 链接 | 备注 | |---------|------|------| | 📖 项目文档 | 👉 zread | 详细的项目说明和使用指南 | | 🚀 在线体验 | 👉 https://blog.wort.uk | 体验完整功能 | …",
-    "commitCount": 74,
+    "commitCount": 76,
     "languages": [
       {
         "name": "TypeScript",
-        "bytes": 1603237
+        "bytes": 1669881
       },
       {
         "name": "CSS",
-        "bytes": 19726
-      },
-      {
-        "name": "Shell",
-        "bytes": 6018
+        "bytes": 19985
       },
       {
         "name": "JavaScript",
-        "bytes": 4979
+        "bytes": 7463
+      },
+      {
+        "name": "Shell",
+        "bytes": 6091
       },
       {
         "name": "HTML",
-        "bytes": 566
+        "bytes": 671
       }
     ],
     "techDeps": [
@@ -215,36 +215,36 @@
     0,
     0,
     0,
-    5,
-    9,
+    7,
     10,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
     0,
     0,
     0,
     0,
     0,
     1,
-    1,
     0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
     0,
     0,
     0,
@@ -253,12 +253,12 @@
     12,
     0,
     0,
-    0,
-    2,
+    1,
+    1,
     4,
-    0,
-    16,
-    13
+    2,
+    14,
+    15
   ],
   "evidence": {
     ".github/workflows/deploy.yml": true,
@@ -273,7 +273,7 @@
     "scripts/migrate.sh": true
   },
   "releases": {
-    "fetchedAt": "2026-12-04T02:48:48.474Z",
+    "fetchedAt": "2026-12-05T10:05:56.886Z",
     "etag": null,
     "stale": false,
     "error": null,
