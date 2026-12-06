@@ -3,7 +3,7 @@
   "slug": "cf-bestip",
   "owner": "Zoroaaa",
   "repo": "cf-bestip",
-  "fetchedAt": "2026-12-05T10:05:56.886Z",
+  "fetchedAt": "2026-12-06T09:49:30.983Z",
   "etag": null,
   "readmeEtag": "\"20ac0680d62ba5b1050a177adc70f7d4ee94fb52\"",
   "stale": false,
@@ -74,7 +74,6 @@
     0,
     0,
     0,
-    0,
     4,
     165,
     2,
@@ -121,13 +120,14 @@
     0,
     0,
     0,
+    0,
     0
   ],
   "evidence": {
     "README.md": true
   },
   "releases": {
-    "fetchedAt": "2026-12-05T10:05:56.886Z",
+    "fetchedAt": "2026-12-06T09:49:30.983Z",
     "etag": null,
     "stale": false,
     "error": null,
