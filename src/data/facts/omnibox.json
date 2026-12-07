@@ -3,7 +3,7 @@
   "slug": "omnibox",
   "owner": "Zoroaaa",
   "repo": "OmniBox",
-  "fetchedAt": "2026-12-06T09:49:30.983Z",
+  "fetchedAt": "2026-12-07T10:55:07.551Z",
   "etag": null,
   "readmeEtag": "\"de84f9db14c1dd547c04c5759e55c2fb58ac7b02\"",
   "stale": false,
@@ -15,8 +15,8 @@
     "url": "https://github.com/Zoroaaa/OmniBox",
     "description": "一个基于 Cloudflare Workers 构建的高性能、功能完善的 Web 代理服务",
     "homepage": "https://omnibox.pp.ua",
-    "stars": 68,
-    "forks": 35,
+    "stars": 69,
+    "forks": 36,
     "openIssues": 0,
     "openPRs": 0,
     "language": "TypeScript",
@@ -154,7 +154,7 @@
     "wrangler.toml": true
   },
   "releases": {
-    "fetchedAt": "2026-12-06T09:49:30.983Z",
+    "fetchedAt": "2026-12-07T10:55:07.551Z",
     "etag": null,
     "stale": false,
     "error": null,
