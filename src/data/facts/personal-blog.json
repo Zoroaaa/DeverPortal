@@ -3,7 +3,7 @@
   "slug": "personal-blog",
   "owner": "Zoroaaa",
   "repo": "personal-blog",
-  "fetchedAt": "2026-12-06T09:49:30.983Z",
+  "fetchedAt": "2026-12-08T12:46:13.405Z",
   "etag": null,
   "readmeEtag": "\"d03536ce39e5a92e1de202ebe85d552977ea6b86\"",
   "stale": false,
@@ -15,7 +15,7 @@
     "url": "https://github.com/Zoroaaa/personal-blog",
     "description": "使用cloudflare workers+pages+kv+d1+r2、resend 搭建的轻量化个人博客网站，功能丰富，页面美观。",
     "homepage": "https://blog.wort.uk",
-    "stars": 57,
+    "stars": 56,
     "forks": 22,
     "openIssues": 0,
     "openPRs": 0,
@@ -273,7 +273,7 @@
     "scripts/migrate.sh": true
   },
   "releases": {
-    "fetchedAt": "2026-12-06T09:49:30.983Z",
+    "fetchedAt": "2026-12-08T12:46:13.405Z",
     "etag": null,
     "stale": false,
     "error": null,
