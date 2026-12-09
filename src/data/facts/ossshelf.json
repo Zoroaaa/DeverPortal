@@ -3,7 +3,7 @@
   "slug": "ossshelf",
   "owner": "Zoroaaa",
   "repo": "OSSshelf",
-  "fetchedAt": "2026-12-08T12:46:13.405Z",
+  "fetchedAt": "2026-12-09T14:09:54.571Z",
   "etag": null,
   "readmeEtag": "\"e61c470f23dae0a295b8ba82483181d9511b44ca\"",
   "stale": false,
@@ -15,7 +15,7 @@
     "url": "https://github.com/Zoroaaa/OSSshelf",
     "description": "基于 Cloudflare 的智能文件管理平台。支持：文件管理 · AI 智能助手 · 多存储支持 · 在线预览 · 文件分享 · WebDAV · 权限管理",
     "homepage": "",
-    "stars": 8,
+    "stars": 9,
     "forks": 7,
     "openIssues": 0,
     "openPRs": 0,
@@ -457,7 +457,7 @@
     "pnpm-workspace.yaml": true
   },
   "releases": {
-    "fetchedAt": "2026-12-08T12:46:13.405Z",
+    "fetchedAt": "2026-12-09T14:09:54.571Z",
     "etag": null,
     "stale": false,
     "error": null,
