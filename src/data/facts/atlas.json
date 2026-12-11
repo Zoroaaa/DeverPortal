@@ -3,9 +3,9 @@
   "slug": "atlas",
   "owner": "Zoroaaa",
   "repo": "Atlas",
-  "fetchedAt": "2026-12-09T14:09:54.571Z",
+  "fetchedAt": "2026-12-11T17:34:03.526Z",
   "etag": null,
-  "readmeEtag": "\"a6f5b613d1c039831843684d1a1cbc08d0bbe603\"",
+  "readmeEtag": "\"104e98a7c3b7d8b94580afbc7fb14a35334b43eb\"",
   "stale": false,
   "error": null,
   "missing": false,
@@ -15,14 +15,14 @@
     "url": "https://github.com/Zoroaaa/Atlas",
     "description": "Atlas 将多个资源站点的结果按 JAV、动漫、影视、漫画、小说五类整理。登录后，搜索历史、收藏、关注与通知都保存在同一个账号里。",
     "homepage": "https://atlas.wort.uk/",
-    "stars": 153,
+    "stars": 152,
     "forks": 30,
     "openIssues": 0,
     "openPRs": 0,
     "language": "TypeScript",
     "license": "MIT",
     "createdAt": "2025-08-11",
-    "pushedAt": "2026-12-09",
+    "pushedAt": "2026-12-11",
     "archived": false,
     "fork": false,
     "topics": [
@@ -38,7 +38,7 @@
     ],
     "defaultBranch": "main",
     "readmeExcerpt": "Atlas An open-source search engine that aggregates content across categories — JAV, anime, movies, comics, and novels, all in one place. This repository contains both English and Chinese documentation. English — this file is the English README. 中文（简体） — 查看中文 README Table of Conte…",
-    "commitCount": 161,
+    "commitCount": 162,
     "languages": [
       {
         "name": "TypeScript",
@@ -327,7 +327,7 @@
     49,
     9,
     19,
-    6
+    7
   ],
   "evidence": {
     "README.md": true,
@@ -338,7 +338,7 @@
     "docs/deploy.md": true
   },
   "releases": {
-    "fetchedAt": "2026-12-09T14:09:54.571Z",
+    "fetchedAt": "2026-12-11T17:34:03.526Z",
     "etag": null,
     "stale": false,
     "error": null,
